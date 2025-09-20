@@ -1,0 +1,63 @@
+digraph G {
+concentrate=true;
+splines="ortho";
+rankdir="LR";
+subgraph legend{
+    rank = min;
+    label = "legend";
+    Legend [shape=none, margin=0, label = <
+        <table cellspacing="0" cellpadding="0" border="1"><tr><td>Code2flow Legend</td></tr><tr><td>
+        <table cellspacing="0">
+        <tr><td>Regular function</td><td width="50px" bgcolor='#cccccc'></td></tr>
+        <tr><td>Trunk function (nothing calls this)</td><td bgcolor='#966F33'></td></tr>
+        <tr><td>Leaf function (this calls nothing else)</td><td bgcolor='#6db33f'></td></tr>
+        <tr><td>Function call</td><td><font color='black'>&#8594;</font></td></tr>
+        </table></td></tr></table>
+        >];
+}node_04dff166 [label="0: (global)()" name="backtest::(global)" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_9b04d41d [label="296: active_return()" name="backtest::BacktestResult.active_return" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_a26f3122 [label="299: active_risk()" name="backtest::BacktestResult.active_risk" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_c8271063 [label="263: daily_turnover()" name="backtest::BacktestResult.daily_turnover" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_a7b7ce37 [label="304: information_ratio()" name="backtest::BacktestResult.information_ratio" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_16bb8941 [label="291: sharpe()" name="backtest::BacktestResult.sharpe" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_12f9bd23 [label="234: valuations()" name="backtest::BacktestResult.valuations" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_d44c9c05 [label="215: get_timing()" name="backtest::Timing.get_timing" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_1bd1748b [label="152: create_orders()" name="backtest::create_orders" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_21235d29 [label="164: execute_orders()" name="backtest::execute_orders" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_003b39ad [label="181: interest_and_fees()" name="backtest::interest_and_fees" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_e9297718 [label="21: load_data()" name="backtest::load_data" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_cb13cd70 [label="55: run_backtest()" name="backtest::run_backtest" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_04dff166 -> node_e9297718 [color="#D55E00" penwidth="2"];
+node_04dff166 -> node_cb13cd70 [color="#D55E00" penwidth="2"];
+node_c8271063 -> node_e9297718 [color="#009E73" penwidth="2"];
+node_a7b7ce37 -> node_9b04d41d [color="#CC79A7" penwidth="2"];
+node_a7b7ce37 -> node_a26f3122 [color="#CC79A7" penwidth="2"];
+node_16bb8941 -> node_e9297718 [color="#E69F00" penwidth="2"];
+node_12f9bd23 -> node_e9297718 [color="#009E73" penwidth="2"];
+node_cb13cd70 -> node_d44c9c05 [color="#000000" penwidth="2"];
+node_cb13cd70 -> node_1bd1748b [color="#000000" penwidth="2"];
+node_cb13cd70 -> node_21235d29 [color="#000000" penwidth="2"];
+node_cb13cd70 -> node_003b39ad [color="#000000" penwidth="2"];
+node_cb13cd70 -> node_e9297718 [color="#000000" penwidth="2"];
+subgraph cluster_e74a7d0e {
+    node_e9297718 node_cb13cd70 node_1bd1748b node_21235d29 node_003b39ad node_04dff166;
+    label="File: backtest";
+    name="backtest";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_5332f3c6 {
+        node_d44c9c05;
+        label="Class: Timing";
+        name="Timing";
+        style="filled";
+        graph[style=dotted];
+    };
+    subgraph cluster_34b46da9 {
+        node_12f9bd23 node_c8271063 node_16bb8941 node_9b04d41d node_a26f3122 node_a7b7ce37;
+        label="Class: BacktestResult";
+        name="BacktestResult";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+}

@@ -15,6 +15,8 @@ from loguru import logger
 from utils import data_path, synthetic_returns
 
 
+logger.add("file_1.log",rotation="750 MB")
+
 @lru_cache(maxsize=1)
 def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     prices = pd.read_csv(data_path() / "prices.csv", index_col=0, parse_dates=True)

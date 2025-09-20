@@ -1,0 +1,39 @@
+digraph "packages" {
+rankdir=BT
+charset="utf-8"
+"experiments" [color="black", label=<experiments>, shape="box", style="solid"];
+"experiments.backtest" [color="black", label=<experiments.backtest>, shape="box", style="solid"];
+"experiments.change_files" [color="black", label=<experiments.change_files>, shape="box", style="solid"];
+"experiments.markowitz" [color="black", label=<experiments.markowitz>, shape="box", style="solid"];
+"experiments.scaling_large" [color="black", label=<experiments.scaling_large>, shape="box", style="solid"];
+"experiments.scaling_small" [color="black", label=<experiments.scaling_small>, shape="box", style="solid"];
+"experiments.taming" [color="black", label=<experiments.taming>, shape="box", style="solid"];
+"experiments.tuning_duals" [color="black", label=<experiments.tuning_duals>, shape="box", style="solid"];
+"experiments.tuning_example" [color="black", label=<experiments.tuning_example>, shape="box", style="solid"];
+"experiments.tuning_soft" [color="black", label=<experiments.tuning_soft>, shape="box", style="solid"];
+"experiments.tuning_utils" [color="black", label=<experiments.tuning_utils>, shape="box", style="solid"];
+"experiments.tuning_yearly_retune" [color="black", label=<experiments.tuning_yearly_retune>, shape="box", style="solid"];
+"experiments.utils" [color="black", label=<experiments.utils>, shape="box", style="solid"];
+"experiments.yearly_metrics" [color="black", label=<experiments.yearly_metrics>, shape="box", style="solid"];
+"experiments.backtest" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.scaling_large" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.scaling_small" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.scaling_small" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.taming" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.taming" -> "experiments.markowitz" [arrowhead="open", arrowtail="none"];
+"experiments.taming" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_duals" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_duals" -> "experiments.tuning_utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_example" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_example" -> "experiments.tuning_utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_example" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_soft" -> "experiments.tuning_utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_utils" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_utils" -> "experiments.markowitz" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_utils" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_yearly_retune" -> "experiments.backtest" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_yearly_retune" -> "experiments.tuning_utils" [arrowhead="open", arrowtail="none"];
+"experiments.tuning_yearly_retune" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+"experiments.yearly_metrics" -> "experiments.tuning_utils" [arrowhead="open", arrowtail="none"];
+"experiments.yearly_metrics" -> "experiments.utils" [arrowhead="open", arrowtail="none"];
+}

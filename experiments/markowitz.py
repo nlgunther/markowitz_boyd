@@ -154,4 +154,4 @@ if __name__ == "__main__":
     )
 
     w, c, _ = markowitz(data, param)
-    print(w, c)
+    print('\n\n\nweights and cash',w, c)

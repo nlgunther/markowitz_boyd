@@ -1,0 +1,73 @@
+digraph G {
+concentrate=true;
+splines="ortho";
+rankdir="LR";
+subgraph legend{
+    rank = min;
+    label = "legend";
+    Legend [shape=none, margin=0, label = <
+        <table cellspacing="0" cellpadding="0" border="1"><tr><td>Code2flow Legend</td></tr><tr><td>
+        <table cellspacing="0">
+        <tr><td>Regular function</td><td width="50px" bgcolor='#cccccc'></td></tr>
+        <tr><td>Trunk function (nothing calls this)</td><td bgcolor='#966F33'></td></tr>
+        <tr><td>Leaf function (this calls nothing else)</td><td bgcolor='#6db33f'></td></tr>
+        <tr><td>Function call</td><td><font color='black'>&#8594;</font></td></tr>
+        </table></td></tr></table>
+        >];
+}node_39d7f6b4 [label="0: (global)()" name="backtest::(global)" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_feaad6b0 [label="296: active_return()" name="backtest::BacktestResult.active_return" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_6663fed0 [label="299: active_risk()" name="backtest::BacktestResult.active_risk" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_09261224 [label="263: daily_turnover()" name="backtest::BacktestResult.daily_turnover" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_8c0feddd [label="304: information_ratio()" name="backtest::BacktestResult.information_ratio" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_5e79c438 [label="291: sharpe()" name="backtest::BacktestResult.sharpe" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_11306ce3 [label="234: valuations()" name="backtest::BacktestResult.valuations" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_b285e477 [label="215: get_timing()" name="backtest::Timing.get_timing" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_75b387b2 [label="152: create_orders()" name="backtest::create_orders" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_622175c4 [label="164: execute_orders()" name="backtest::execute_orders" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_607093c8 [label="181: interest_and_fees()" name="backtest::interest_and_fees" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_9dbb44b5 [label="21: load_data()" name="backtest::load_data" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_99b81fe5 [label="55: run_backtest()" name="backtest::run_backtest" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_cff30f87 [label="0: (global)()" name="markowitz::(global)" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_9d05f63f [label="63: markowitz()" name="markowitz::markowitz" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_39d7f6b4 -> node_9dbb44b5 [color="#F0E442" penwidth="2"];
+node_39d7f6b4 -> node_99b81fe5 [color="#F0E442" penwidth="2"];
+node_09261224 -> node_9dbb44b5 [color="#F0E442" penwidth="2"];
+node_8c0feddd -> node_feaad6b0 [color="#0072B2" penwidth="2"];
+node_8c0feddd -> node_6663fed0 [color="#0072B2" penwidth="2"];
+node_5e79c438 -> node_9dbb44b5 [color="#000000" penwidth="2"];
+node_11306ce3 -> node_9dbb44b5 [color="#009E73" penwidth="2"];
+node_99b81fe5 -> node_b285e477 [color="#0072B2" penwidth="2"];
+node_99b81fe5 -> node_75b387b2 [color="#0072B2" penwidth="2"];
+node_99b81fe5 -> node_622175c4 [color="#0072B2" penwidth="2"];
+node_99b81fe5 -> node_607093c8 [color="#0072B2" penwidth="2"];
+node_99b81fe5 -> node_9dbb44b5 [color="#0072B2" penwidth="2"];
+node_cff30f87 -> node_9d05f63f [color="#CC79A7" penwidth="2"];
+subgraph cluster_b825745a {
+    node_9dbb44b5 node_99b81fe5 node_75b387b2 node_622175c4 node_607093c8 node_39d7f6b4;
+    label="File: backtest";
+    name="backtest";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_0acf9c62 {
+        node_b285e477;
+        label="Class: Timing";
+        name="Timing";
+        style="filled";
+        graph[style=dotted];
+    };
+    subgraph cluster_c1a2a65b {
+        node_11306ce3 node_09261224 node_5e79c438 node_feaad6b0 node_6663fed0 node_8c0feddd;
+        label="Class: BacktestResult";
+        name="BacktestResult";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+subgraph cluster_df8a4c1e {
+    node_9d05f63f node_cff30f87;
+    label="File: markowitz";
+    name="markowitz";
+    style="filled";
+    graph[style=dotted];
+};
+}

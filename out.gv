@@ -1,0 +1,31 @@
+digraph G {
+concentrate=true;
+splines="ortho";
+rankdir="LR";
+subgraph legend{
+    rank = min;
+    label = "legend";
+    Legend [shape=none, margin=0, label = <
+        <table cellspacing="0" cellpadding="0" border="1"><tr><td>Code2flow Legend</td></tr><tr><td>
+        <table cellspacing="0">
+        <tr><td>Regular function</td><td width="50px" bgcolor='#cccccc'></td></tr>
+        <tr><td>Trunk function (nothing calls this)</td><td bgcolor='#966F33'></td></tr>
+        <tr><td>Leaf function (this calls nothing else)</td><td bgcolor='#6db33f'></td></tr>
+        <tr><td>Function call</td><td><font color='black'>&#8594;</font></td></tr>
+        </table></td></tr></table>
+        >];
+}node_f342af4f [label="0: (global)()" name="scaling_large::(global)" shape="rect" style="rounded,filled" fillcolor="#966F33" ];
+node_2ed2ce5d [label="135: get_scenarios()" name="scaling_large::get_scenarios" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_5929d0f8 [label="10: main()" name="scaling_large::main" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_195f0dab [label="69: run_scaling()" name="scaling_large::run_scaling" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_f342af4f -> node_5929d0f8 [color="#CC79A7" penwidth="2"];
+node_5929d0f8 -> node_2ed2ce5d [color="#000000" penwidth="2"];
+node_5929d0f8 -> node_195f0dab [color="#000000" penwidth="2"];
+subgraph cluster_f1a0308b {
+    node_5929d0f8 node_195f0dab node_2ed2ce5d node_f342af4f;
+    label="File: scaling_large";
+    name="scaling_large";
+    style="filled";
+    graph[style=dotted];
+};
+}

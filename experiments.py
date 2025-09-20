@@ -44,11 +44,12 @@ if __name__ == "__main__":
     figures_path().mkdir(exist_ok=True)
 
     logger.debug("Run experiments")
-    scaling_small_main()
+    # scaling_small_main()
 
     if not os.getenv("CI"):
         # Large scale experiments require a Mosek license
         # Hence we do not perform them on a GitHub CI server
-        scaling_large_main(fitting=True)
-        scaling_large_main(fitting=False)
+        # scaling_large_main(fitting=True)
+        # scaling_large_main(fitting=False)
+        print('taming_main()')
         taming_main()
